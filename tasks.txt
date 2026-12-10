@@ -4,3 +4,9 @@
 4 "Revise the opening scene" "ENGL 123" 2026-12-02 1 1
 5 "Time two sorting loops" "COMSC 210" 2026-12-03 2 1
 6 "Compare two oral histories" "HIST 120" 2026-12-03 3 1
+7 "Graph the creek samples" "BIO 130" 2026-12-04 2 1
+8 "Check the integral bounds" "MATH 193" 2026-12-04 1 1
+9 "Write a peer review" "ENGL 123" 2026-12-05 2 1
+10 "Draw a tree after deletion" "COMSC 210" 2026-12-06 1 1
+11 "Map the rail stops" "HIST 120" 2026-12-07 3 1
+12 "Count rings in stem slides" "BIO 130" 2026-12-07 2 1
