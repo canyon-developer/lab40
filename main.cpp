@@ -21,6 +21,25 @@ bool hasText(const string& value) {
     return value.find_first_not_of(" \t\r") != string::npos;
 }
 
+bool validDate(const string& date) {
+    if (date.size() != 10 || date[4] != '-' || date[7] != '-')
+        return false;
+    for (size_t i = 0; i < date.size(); ++i) {
+        if (i != 4 && i != 7 && (date[i] < '0' || date[i] > '9'))
+            return false;
+    }
+
+    int year = stoi(date.substr(0, 4));
+    int month = stoi(date.substr(5, 2));
+    int day = stoi(date.substr(8, 2));
+    if (year == 0 || month < 1 || month > 12)
+        return false;
+    int daysInMonth[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0))
+        daysInMonth[1] = 29;
+    return day >= 1 && day <= daysInMonth[month - 1];
+}
+
 bool loadTasks(vector<Task>& tasks) {
     ifstream file("tasks.txt");
     if (!file) {
@@ -36,9 +55,9 @@ bool loadTasks(vector<Task>& tasks) {
         Task task;
         string extra;
         if (!(row >> task.id >> quoted(task.title) >> quoted(task.course)
-                  >> task.dueDate >> task.priority >> task.completed) || row >> extra ||
+                  >> task.dueDate >> task.priority >> task.completed) || (row >> extra) ||
             task.id < 1 || !hasText(task.title) || !hasText(task.course) ||
-            task.priority < 1 || task.priority > 3) {
+            !validDate(task.dueDate) || task.priority < 1 || task.priority > 3) {
             cerr << "Could not read task on line " << lineNumber << ".\n";
             return false;
         }
@@ -57,13 +76,22 @@ bool loadTasks(vector<Task>& tasks) {
     return true;
 }
 
-void showTasks(const vector<Task>& tasks) {
-    cout << "\nID | Course | Due date | Priority | Status | Title\n";
+enum class TaskView { All, Unfinished, Completed };
+
+void showTasks(const vector<Task>& tasks, TaskView view) {
+    const string priorityNames[] = {"High", "Medium", "Low"};
+    cout << "\nID  Course     Due date    Priority  Status  Title\n";
+    int shown = 0;
     for (const Task& task : tasks) {
-        cout << task.id << " | " << task.course << " | " << task.dueDate << " | "
-             << task.priority << " | " << (task.completed ? "Done" : "Open")
-             << " | " << task.title << '\n';
+        if ((view == TaskView::Unfinished && task.completed) ||
+            (view == TaskView::Completed && !task.completed))
+            continue;
+        cout << left << setw(2) << task.id << "  " << setw(9) << task.course << "  "
+             << task.dueDate << "  " << setw(8) << priorityNames[task.priority - 1] << "  "
+             << setw(6) << (task.completed ? "Done" : "Open") << "  " << task.title << '\n';
+        ++shown;
     }
+    cout << shown << (shown == 1 ? " task shown.\n" : " tasks shown.\n");
 }
 
 int main() {
@@ -80,8 +108,12 @@ int main() {
         if (!getline(cin, choice) || choice == "0")
             break;
         if (choice == "1")
-            showTasks(tasks);
-        else if (choice.size() == 1 && choice >= "2" && choice <= "9")
+            showTasks(tasks, TaskView::All);
+        else if (choice == "2")
+            showTasks(tasks, TaskView::Unfinished);
+        else if (choice == "3")
+            showTasks(tasks, TaskView::Completed);
+        else if (choice.size() == 1 && choice >= "4" && choice <= "9")
             cout << "coming soon\n";
         else
             cout << "Please choose a number from 0 to 9.\n";

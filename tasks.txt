@@ -10,3 +10,11 @@
 10 "Draw a tree after deletion" "COMSC 210" 2026-12-06 1 1
 11 "Map the rail stops" "HIST 120" 2026-12-07 3 1
 12 "Count rings in stem slides" "BIO 130" 2026-12-07 2 1
+13 "Find the volume by shells" "MATH 193" 2026-12-08 2 1
+14 "Annotate the final poem" "ENGL 123" 2026-12-08 3 1
+15 "Correct the iterator quiz" "COMSC 210" 2026-12-09 1 1
+16 "Compare two map legends" "HIST 120" 2026-12-09 2 1
+17 "Walk through a heap insert" "COMSC 210" 2026-12-11 1 0
+18 "Review the field notebook" "BIO 130" 2026-12-11 2 0
+19 "Outline the archive essay" "HIST 120" 2026-12-14 2 0
+20 "Practice the series test" "MATH 193" 2026-12-15 3 0
