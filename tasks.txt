@@ -1,0 +1,6 @@
+1 "Trace three stack pushes" "COMSC 210" 2026-12-01 2 1
+2 "Sketch the tide pools" "BIO 130" 2026-12-01 3 1
+3 "Label the slope field" "MATH 193" 2026-12-02 2 1
+4 "Revise the opening scene" "ENGL 123" 2026-12-02 1 1
+5 "Time two sorting loops" "COMSC 210" 2026-12-03 2 1
+6 "Compare two oral histories" "HIST 120" 2026-12-03 3 1
